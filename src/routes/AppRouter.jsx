@@ -46,6 +46,7 @@ const EventsPage = lazy(() => import('../pages/Home/Agentic/EventsPage'));
 const DebatePage = lazy(() => import('../pages/Home/Agentic/DebatePage'));
 const OperationsPage = lazy(() => import('../pages/Home/Agentic/OperationsPage'));
 const ContributionPage = lazy(() => import('../pages/Home/Agentic/ContributionPage'));
+const Bt3WorkspacePage = lazy(() => import('../pages/Home/Agentic/Bt3/Bt3WorkspacePage'));
 
 const AppRouter = () => {
     const location = useLocation();
@@ -83,6 +84,7 @@ const AppRouter = () => {
                         <Route path="agentic/debate" element={<Suspense fallback={<p>Đang tải tranh luận & phản biện…</p>}><DebatePage /></Suspense>} />
                         <Route path="agentic/operations" element={<Suspense fallback={<p>Đang tải giám sát vận hành…</p>}><OperationsPage /></Suspense>} />
                         <Route path="agentic/contribution" element={<Suspense fallback={<p>Đang tải gói đóng góp…</p>}><ContributionPage /></Suspense>} />
+                        <Route path="agentic/bt3" element={<Suspense fallback={<p>Đang tải bóc tách tài liệu → CSDL…</p>}><Bt3WorkspacePage /></Suspense>} />
                         <Route path="no-organization" element={<AnimatedPage><NoOrganizationPage /></AnimatedPage>} />
                         <Route path="create-organization" element={<AnimatedPage><CreateOrganizationPage /></AnimatedPage>} />
                         <Route path="pending-organization" element={<AnimatedPage><PendingOrganizationPage /></AnimatedPage>} />

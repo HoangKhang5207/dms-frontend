@@ -28,6 +28,7 @@ export const AGENTIC_ROUTES = [
   { key: 'agentic-debate', path: '/home/agentic/debate', title: 'Tranh luận & Phản biện (P9/P10)', project: 'P9/P10', desc: 'So sánh Single/Multi-agent P9 và vòng viết lại có thẩm định độc lập P10.', perm: { allOf: ['gaa.analytics'] } },
   { key: 'agentic-operations', path: '/home/agentic/operations', title: 'Giám sát vận hành (P11)', project: 'P11', desc: 'Tổng quan p50/p95, cây span truy vết, canary 10%/rollback, diễn tập lỗi và cảnh báo.', perm: { allOf: ['gaa.ops'] } },
   { key: 'agentic-contribution', path: '/home/agentic/contribution', title: 'Gói đóng góp mã nguồn mở (P12)', project: 'P12', desc: 'Thông tin gói DoubleFilterRetriever, giấy phép và benchmark nội bộ (chỉ đọc).', perm: { allOf: ['gaa.search'] } },
+  { key: 'agentic-bt3', path: '/home/agentic/bt3', title: 'Bóc tách tài liệu → CSDL (BT3)', project: 'BT3', desc: 'Xử lý lô bản vẽ PDF vector (Track A) và ảnh phiếu nội bộ (Track B), đối chiếu song song, phê duyệt và xuất Excel theo mẫu.', perm: { anyOf: ['gaa.search', 'gaa.view_proposed', 'gaa.table.khach_hang'] } },
 ];
 
 export function hasAgenticPerm(capabilities, rule) {

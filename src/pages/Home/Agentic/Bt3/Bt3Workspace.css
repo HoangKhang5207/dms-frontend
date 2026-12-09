@@ -1,0 +1,67 @@
+.bt3-split {
+  display: grid;
+  grid-template-columns: minmax(340px, 1.05fr) minmax(360px, 1.25fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.bt3-viewer-frame {
+  position: relative;
+  width: 100%;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  background: #fafafa;
+  overflow: auto;
+  max-height: 760px;
+}
+
+.bt3-viewer-canvas {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  line-height: 0;
+}
+
+.bt3-viewer-canvas img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.bt3-bbox-overlay {
+  position: absolute;
+  border: 3px solid #fa541c;
+  background: rgba(250, 84, 28, 0.2);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+  border-radius: 3px;
+  transition: all 0.15s ease;
+}
+
+.bt3-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.bt3-stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.bt3-graph-edge {
+  padding: 8px 12px;
+  border: 1px solid #e6f4ff;
+  background: #f5faff;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+@media (max-width: 1024px) {
+  .bt3-split,
+  .bt3-compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
