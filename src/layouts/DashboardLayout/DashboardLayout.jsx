@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import '@ant-design/v5-patch-for-react-19';
 import { Layout, Menu, Avatar, Dropdown, Space, Typography, Grid, Drawer, Button } from 'antd';
 import { useGaa } from '../../contexts/useGaa';
+import { AGENTIC_ROUTES, hasAgenticPerm } from '../../pages/Home/Agentic/projectResults';
 import {
     HomeOutlined,
     TeamOutlined,
@@ -60,6 +61,10 @@ const DashboardLayout = () => {
         }
         if (path.startsWith('/home/document-management')) { // Thêm điều kiện này
             return { selectedKey: '5', openKey: null };
+        }
+        if (path.startsWith('/home/agentic')) {
+            const matched = AGENTIC_ROUTES.find(r => r.path === path);
+            return { selectedKey: matched ? matched.key : 'agentic-hub', openKey: 'agentic-sub' };
         }
         // Các trường hợp khác
         switch (path) {
@@ -172,6 +177,13 @@ const DashboardLayout = () => {
                     <Menu.Item key="8" icon={<ShareAltOutlined />}>Được chia sẻ với tôi</Menu.Item>
                     {gaa.enabled && gaa.capabilities?.perms.some(permission => ['gaa.search', 'gaa.analytics'].includes(permission)) &&
                         <Menu.Item key="gaa" icon={<SolutionOutlined />} onClick={() => navigateTo('/home/agent-analysis')}>Phân tích tài liệu</Menu.Item>}
+                    {gaa.enabled && AGENTIC_ROUTES.some(r => hasAgenticPerm(gaa.capabilities, r.perm)) && (
+                        <Menu.SubMenu key="agentic-sub" icon={<SolutionOutlined />} title="Agentic AI">
+                            {AGENTIC_ROUTES.filter(r => hasAgenticPerm(gaa.capabilities, r.perm)).map(r => (
+                                <Menu.Item key={r.key} onClick={() => navigateTo(r.path)}>{r.title}</Menu.Item>
+                            ))}
+                        </Menu.SubMenu>
+                    )}
                 </Menu>
     );
 

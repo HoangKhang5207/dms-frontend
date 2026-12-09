@@ -1,0 +1,7 @@
+.agentic-operations { display: grid; gap: 16px; min-width: 0; }
+.agentic-operations-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.agentic-operations-heading h2 { margin-top: 0; }
+.agentic-operations-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+.agentic-operations-grid .ant-card { min-width: 0; }
+.agentic-operations-grid .ant-statistic-content { overflow-wrap: anywhere; }
+.agentic-operations-note { color: #526582; margin: 0; }
